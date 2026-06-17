@@ -1,0 +1,135 @@
+# Healthcare Management System
+
+A simple full-stack healthcare website built using **plain Java** for the backend and **HTML, CSS, and JavaScript** for the frontend. The project includes doctor listing, patient listing, doctor search, and appointment booking features without using Maven or Spring Boot.
+
+## Table of Contents
+- Overview
+- Features
+- Tech Stack
+- Project Structure
+- How to Run
+- API Endpoints
+- Screenshots
+- Future Improvements
+- Troubleshooting
+- License
+
+## Overview
+This project is a lightweight healthcare management web application designed to demonstrate how a Java backend can communicate with a browser-based frontend using REST-style endpoints. It is built without frameworks so it is easy to understand for beginners and suitable for academic demonstrations.
+
+## Features
+- View doctors in a card-based UI.
+- Search doctors by name or specialization.
+- View patient records.
+- Book appointments.
+- Responsive and clean frontend design.
+- Plain Java backend using built-in `HttpServer`.
+
+## Tech Stack
+- **Backend:** Java SE, `com.sun.net.httpserver.HttpServer`
+- **Frontend:** HTML, CSS, JavaScript
+- **Communication:** JSON over HTTP
+- **Optional Local Server:** Python HTTP server or VS Code Live Server
+
+## Project Structure
+```text
+healthcare-app/
+├── backend/
+│   ├── src/
+│   │   └── com/
+│   │       └── healthcare/
+│   │           ├── HealthcareApplication.java
+│   │           ├── Controller/
+│   │           │   ├── DoctorController.java
+│   │           │   └── PatientController.java
+│   │           └── Model/
+│   │               ├── Doctor.java
+│   │               └── Patient.java
+│   └── bin/
+├── frontend/
+│   ├── index.html
+│   ├── doctors.html
+│   ├── patients.html
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+└── database/
+    └── schema.sql
+```
+
+## How to Run
+
+### Prerequisites
+- Java installed
+- A browser
+- Optional: Python or VS Code Live Server for the frontend
+
+### 1. Compile the backend
+Open Command Prompt in the `backend` folder and run:
+
+```cmd
+mkdir bin
+javac -d bin src\com\healthcare\*.java src\com\healthcare\Controller\*.java src\com\healthcare\Model\*.java
+```
+
+### 2. Start the backend
+```cmd
+cd bin
+java com.healthcare.HealthcareApplication
+```
+
+The backend will run on:
+
+```text
+http://localhost:8080
+```
+
+### 3. Start the frontend
+Option 1: Use Python local server
+```cmd
+cd ..\..\frontend
+python -m http.server 5500
+```
+
+Then open:
+
+```text
+http://localhost:5500
+```
+
+Option 2: Open `index.html` directly in the browser
+
+### 4. Test the application
+- Home page: `index.html`
+- Doctors page: `doctors.html`
+- Patients page: `patients.html`
+
+## API Endpoints
+- `GET /api/doctors` — returns doctor list
+- `GET /api/patients` — returns patient list
+- `POST /api/appointments` — books an appointment
+
+## Screenshots
+Add your screenshots here after taking them from the running application.
+
+Example:
+- Home page screenshot
+- Doctors page screenshot
+- Patients page screenshot
+
+## Future Improvements
+- Add real database support
+- Add patient registration
+- Add appointment history
+- Add login and authentication
+- Add edit/delete features for doctors and patients
+
+## Troubleshooting
+- If the page shows `Failed to fetch`, make sure the backend is running.
+- If patient or doctor data does not appear, verify the API response in the browser.
+- If booking fails, check that `POST /api/appointments` exists in the backend.
+- If browser blocks requests, open the frontend using a local server instead of only double-clicking the HTML file.
+
+## License
+This project is created for educational purposes. You may add your preferred license here, such as MIT.
